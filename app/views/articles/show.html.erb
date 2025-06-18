@@ -1,0 +1,34 @@
+<% content_for :title, "Showing article" %>
+
+<div class="max-w-3xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md dark:bg-gray-800">
+  <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 text-center">Showing Article</h1>
+
+  <!-- Affichage des messages de notification -->
+  <% if notice.present? %>
+    <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-md inline-block" id="notice"><%= notice %></p>
+  <% end %>
+
+  <!-- Contenu de l'article -->
+  <div id="<%= dom_id(@article) %>" class="w-full sm:w-auto my-5 space-y-5">
+    <div>
+      <strong class="block font-medium mb-1">Title:</strong>
+      <p class="text-lg text-gray-900 dark:text-white"><%= @article.title %></p>
+    </div>
+
+    <div>
+      <strong class="block font-medium mb-1">Content:</strong>
+      <p class="text-base text-gray-900 dark:text-white"><%= @article.content %></p>
+    </div>
+  </div>
+
+  <!-- Liens pour éditer et revenir -->
+  <div class="text-center mt-6">
+    <%= link_to "Edit this article", edit_article_path(@article), class: "text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm px-5 py-2.5" %>
+    <%= link_to "Back to articles", articles_path, class: "text-white bg-gray-600 hover:bg-gray-700 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 ml-2" %>
+  </div>
+
+  <!-- Bouton de suppression avec confirmation -->
+  <div class="text-center mt-4">
+    <%= button_to "Destroy this article", @article, method: :delete, class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+  </div>
+</div>

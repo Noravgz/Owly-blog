@@ -1,0 +1,23 @@
+<section class="relative bg-gray-700 bg-blend-multiply flex flex-col min-h-screen">
+  <img src="<%= asset_path 'banner.jpg' %>" class="absolute inset-0 w-full h-full object-cover opacity-65" alt="banner image">
+
+  <div class="relative z-10 px-4 mx-auto max-w-screen-xl text-center py-8 lg:py-16"> 
+    <div class="relative">
+      <div class="absolute inset-0 bg-white opacity-25 rounded-lg -z-10"></div>
+      <h1 class="relative mb-4 text-4xl font-extrabold tracking-tight leading-none text-white md:text-5xl lg:text-6xl drop-shadow-md">Bienvenue sur Owly Blog</h1>
+      <p class="relative mb-8 text-lg font-semibold text-white lg:text-2xl sm:px-16 lg:px-48 drop-shadow-md">Partagez vos idées, découvrez des articles inspirants et rejoignez une communauté passionnée d’écriture.</p>
+    </div>
+
+    <div class="mt-4 flex flex-col sm:flex-row sm:justify-center sm:space-y-0 sm:space-x-4 space-y-4">
+      <%= link_to articles_path, class: "inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-[rgb(38,2,71)] hover:bg-[rgb(50,10,90)] focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-900" do %>
+        Voir les articles
+        <svg class="w-3.5 h-3.5 ms-2 rtl:rotate-180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 10">
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 5h12m0 0L9 1m4 4L9 9"/>
+        </svg>
+      <% end %>
+      <%= link_to new_article_path, class: "inline-flex justify-center items-center py-3 px-5 text-base font-medium text-center text-white rounded-lg bg-[rgb(38,2,71)] hover:bg-[rgb(50,10,90)] hover:text-white focus:ring-4 focus:ring-purple-300 dark:focus:ring-purple-900" do %>
+        Créer un article
+      <% end %>
+    </div>
+  </div>
+</section>
